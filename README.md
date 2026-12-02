@@ -113,13 +113,7 @@ LangChain · Claude Code · OpenAI Codex · Hugging Face
 ### GitHub activity 📊
 
 <div align="center">
-
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=navyadonkena&show_icons=true&theme=transparent&hide_border=true" />
-
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=navyadonkena&layout=compact&theme=transparent&hide_border=true" />
-
-<img src="https://streak-stats.demolab.com?user=navyadonkena&theme=transparent&hide_border=true" />
-
+  <img src="assets/github-activity.svg" alt="GitHub contributions, current streak, longest streak, and contribution heatmap" width="100%">
 </div>
 
 ---
