@@ -127,7 +127,7 @@ def render_activity_graph(weekly_totals: list[int]) -> str:
         '<table width="100%" border="0" cellpadding="0" cellspacing="0"><tr>'
         '<td align="left"><sub>Less activity</sub></td>'
         '<td align="right"><sub>More activity</sub></td>'
-        '</tr></table>\\n'
+        '</tr></table>\n'
         '<table border="0" cellpadding="0" cellspacing="4" align="center"><tr>'
         + "".join(cells)
         + '</tr></table>'
