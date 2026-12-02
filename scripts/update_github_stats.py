@@ -4,46 +4,73 @@
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
-import json
-import os
 import html
 
 USERNAME = "navyadonkena"
 today = datetime.now(timezone.utc).date()
 start = today - timedelta(days=364)
 
-# GitHub's public Atom feed lists dated contribution activity without authentication.
-url = f"https://github.com/{USERNAME}.atom"
+# GitHub's public contributions page exposes one cell per day.
+# Exact counts live in <tool-tip> elements linked to each cell by its id.
+url = (
+    f"https://github.com/users/{USERNAME}/contributions"
+    f"?from={start.isoformat()}&to={today.isoformat()}"
+)
 request = Request(
     url,
-    headers={
-        "User-Agent": "profile-readme-stats/1.0",
-        "Accept": "application/atom+xml, application/xml, text/xml",
-    },
+    headers={"User-Agent": "Mozilla/5.0 (compatible; profile-readme-stats/1.0)"},
 )
 with urlopen(request, timeout=30) as response:
-    feed = response.read().decode("utf-8")
+    page = response.read().decode("utf-8")
 
 import re
-import xml.etree.ElementTree as ET
 
-namespace = {"atom": "http://www.w3.org/2005/Atom"}
-root = ET.fromstring(feed)
+tooltip_counts = {}
+for tip in re.finditer(
+    r'<tool-tip\\b[^>]*\\bfor="([^"]+)"[^>]*>(.*?)</tool-tip>',
+    page,
+    re.DOTALL | re.IGNORECASE,
+):
+    text = html.unescape(re.sub(r"<[^>]+>", " ", tip.group(2)))
+    count_match = re.search(r"(\\d[\\d,]*)\\s+contributions?\\s+on", text, re.IGNORECASE)
+    tooltip_counts[tip.group(1)] = int(count_match.group(1).replace(",", "")) if count_match else 0
+
 counts_by_date = {}
-for entry in root.findall("atom:entry", namespace):
-    title = entry.findtext("atom:title", default="", namespaces=namespace)
-    published = entry.findtext("atom:published", default="", namespaces=namespace)
-    if not published:
+for cell_match in re.finditer(r"<td\\b([^>]*)>", page, re.DOTALL | re.IGNORECASE):
+    attrs = cell_match.group(1)
+    if not re.search(r'\\bclass="[^"]*ContributionCalendar-day', attrs):
         continue
-    activity_date = date.fromisoformat(published[:10])
-    if start <= activity_date <= today:
-        # Atom titles describe individual activity events. Count entries by day.
-        counts_by_date[activity_date] = counts_by_date.get(activity_date, 0) + 1
 
-# The Atom feed is paginated/recent-only on some accounts. Use it only if it
-# contains dated activity; days absent from the feed are treated as zero.
-if not counts_by_date:
-    raise SystemExit("GitHub's public Atom feed returned no contribution entries.")
+    date_match = re.search(r'\\bdata-date="(\\d{4}-\\d{2}-\\d{2})"', attrs)
+    if not date_match:
+        continue
+    activity_date = date.fromisoformat(date_match.group(1))
+    if not (start <= activity_date <= today):
+        continue
+
+    id_match = re.search(r'\\bid="([^"]+)"', attrs)
+    level_match = re.search(r'\\bdata-level="(\\d+)"', attrs)
+    direct_count_match = re.search(r'\\bdata-count="(\\d+)"', attrs)
+
+    if direct_count_match:
+        count = int(direct_count_match.group(1))
+    elif id_match and id_match.group(1) in tooltip_counts:
+        count = tooltip_counts[id_match.group(1)]
+    elif level_match and level_match.group(1) == "0":
+        count = 0
+    else:
+        raise SystemExit(
+            f"Could not read the contribution count for {activity_date}. "
+            "GitHub may have changed its contribution-calendar markup."
+        )
+
+    counts_by_date[activity_date] = count
+
+if len(counts_by_date) < 350:
+    raise SystemExit(
+        f"Expected roughly 365 contribution days, but parsed {len(counts_by_date)}. "
+        "Not generating an incomplete dashboard."
+    )
 
 all_days = []
 cursor_date = start
