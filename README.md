@@ -18,13 +18,11 @@
 ---
 
 <div align="center">
-
-<img
-  src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/company-logos.gif"
-  width="100%"
-  alt="Companies and brands I've worked with"
-/>
-
+  <img
+    src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/company-logos.gif?v=5"
+    width="100%"
+    alt="Companies and brands I've worked with"
+  />
 </div>
 
 
