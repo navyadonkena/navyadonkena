@@ -99,23 +99,20 @@
   <i>Building, breaking, learning, and documenting along the way.</i>
 </p>
 
-
-**AI & Development**
-
 <a href="https://www.langchain.com/">
-  <img src="https://cdn.simpleicons.org/langchain/1C3C3C" width="48" height="48" alt="LangChain">
+  <img src="https://unpkg.com/@lobehub/icons-static-png@latest/dark/langchain.png" width="48" height="48" alt="LangChain">
 </a>
-&nbsp;
+&nbsp;&nbsp;
 <a href="https://www.anthropic.com/claude-code">
-  <img src="https://cdn.simpleicons.org/claude/D97757" width="48" height="48" alt="Claude Code">
+  <img src="https://unpkg.com/@lobehub/icons-static-png@latest/dark/claude-code.png" width="48" height="48" alt="Claude Code">
 </a>
-&nbsp;
+&nbsp;&nbsp;
 <a href="https://openai.com/codex/">
-  <img src="https://cdn.simpleicons.org/openai/000000" width="48" height="48" alt="Codex">
+  <img src="https://unpkg.com/@lobehub/icons-static-png@latest/dark/codex.png" width="48" height="48" alt="Codex">
 </a>
-&nbsp;
+&nbsp;&nbsp;
 <a href="https://huggingface.co/">
-  <img src="https://cdn.simpleicons.org/huggingface/FFD21E" width="48" height="48" alt="Hugging Face">
+  <img src="https://unpkg.com/@lobehub/icons-static-png@latest/dark/huggingface.png" width="48" height="48" alt="Hugging Face">
 </a>
 
 **Search & Marketing**
