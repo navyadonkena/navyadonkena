@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Update GitHub profile metrics and a one-line contribution sparkline in README.md."""
+"""Refresh GitHub profile metrics and a compact one-line contribution graph in README.md."""
 
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -7,25 +7,31 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import html
 import json
+import os
 
 USERNAME = "navyadonkena"
 API = "https://api.github.com"
 README_PATH = Path("README.md")
 START_MARKER = "<!-- github-metrics:start -->"
 END_MARKER = "<!-- github-metrics:end -->"
-GITHUB_TOKEN = __import__("os").environ.get("GITHUB_TOKEN")
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
 
 
-def get_json(url: str, token: str | None = None):
+def request_json(url: str, payload: dict | None = None):
+    """Call GitHub's REST or GraphQL API using the workflow's short-lived token."""
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "navyadonkena-profile-metrics",
         "X-GitHub-Api-Version": "2022-11-28",
     }
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
+    data = None
+    if GITHUB_TOKEN:
+        headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
 
-    request = Request(url, headers=headers)
+    request = Request(url, data=data, headers=headers)
     try:
         with urlopen(request, timeout=30) as response:
             return json.load(response)
@@ -36,9 +42,10 @@ def get_json(url: str, token: str | None = None):
         raise SystemExit(f"Could not reach GitHub API: {exc}") from exc
 
 
-def get_contribution_sparkline() -> str:
+def get_weekly_contributions() -> list[int]:
+    """Return one contribution total for each of the last 52 weeks."""
     if not GITHUB_TOKEN:
-        raise SystemExit("GITHUB_TOKEN is not available to this workflow.")
+        raise SystemExit("The workflow-provided GITHUB_TOKEN is missing.")
 
     today = datetime.now(timezone.utc).date()
     start = today - timedelta(days=364)
@@ -59,75 +66,81 @@ def get_contribution_sparkline() -> str:
     }
     """
 
-    payload = {
-        "query": query,
-        "variables": {
-            "login": USERNAME,
-            "from": f"{start.isoformat()}T00:00:00Z",
-            "to": f"{today.isoformat()}T23:59:59Z",
-        },
-    }
-
-    request = Request(
+    result = request_json(
         "https://api.github.com/graphql",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {GITHUB_TOKEN}",
-            "Content-Type": "application/json",
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "navya-github-profile-metrics",
+        {
+            "query": query,
+            "variables": {
+                "login": USERNAME,
+                "from": f"{start.isoformat()}T00:00:00Z",
+                "to": f"{today.isoformat()}T23:59:59Z",
+            },
         },
     )
-
-    try:
-        with urlopen(request, timeout=30) as response:
-            result = json.load(response)
-    except HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise SystemExit(f"GitHub GraphQL returned HTTP {exc.code}: {body}") from exc
-    except URLError as exc:
-        raise SystemExit(f"Could not reach GitHub GraphQL API: {exc}") from exc
 
     if result.get("errors"):
         raise SystemExit("GitHub GraphQL error: " + json.dumps(result["errors"]))
 
     user = result.get("data", {}).get("user")
     if not user:
-        raise SystemExit(f"GitHub user {USERNAME!r} was not found in GraphQL response.")
+        raise SystemExit(f"GitHub user {USERNAME!r} was not found.")
 
     weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
-    weekly_totals = [
+    totals = [
         sum(int(day["contributionCount"]) for day in week["contributionDays"])
         for week in weeks
     ][-52:]
 
-    if len(weekly_totals) < 50:
+    if len(totals) < 50:
         raise SystemExit(
-            f"Expected at least 50 weeks of contribution data; received {len(weekly_totals)}."
+            f"Expected at least 50 weeks of contribution data; received {len(totals)}."
         )
 
-    # A one-line sparkline: each character represents one week's contribution volume.
-    glyphs = "▁▂▃▄▅▆▇█"
+    return totals
+
+
+def render_activity_graph(weekly_totals: list[int]) -> str:
+    """Render colored cells directly in README HTML; no image or link is used."""
+    palette = ["#ebedf0", "#ddd6fe", "#c4b5fd", "#a78bfa", "#7c3aed"]
     peak = max(weekly_totals, default=0)
-    if peak == 0:
-        return glyphs[0] * len(weekly_totals)
 
-    output = []
+    cells = []
     for value in weekly_totals:
-        if value == 0:
-            output.append(glyphs[0])
+        if value == 0 or peak == 0:
+            color = palette[0]
+        elif value <= peak * 0.20:
+            color = palette[1]
+        elif value <= peak * 0.40:
+            color = palette[2]
+        elif value <= peak * 0.70:
+            color = palette[3]
         else:
-            level = max(1, min(7, round(value / peak * 7)))
-            output.append(glyphs[level])
-    return "".join(output)
+            color = palette[4]
+
+        label = f"{value} contributions in this week"
+        cells.append(
+            f'<td width="13" height="13" bgcolor="{color}" '
+            f'title="{html.escape(label)}">&nbsp;</td>'
+        )
+
+    return (
+        '<p><sub>Less activity</sub>'
+        '　　　　　　　　　　　　　　　　　　　　　　　　　'
+        '<sub>More activity</sub></p>\n'
+        '<table border="0" cellpadding="0" cellspacing="4" '
+        'align="center"><tr>'
+        + "".join(cells)
+        + '</tr></table>\n'
+        '<p align="center"><sub>Each square represents one week over the past year.</sub></p>'
+    )
 
 
-profile = get_json(f"{API}/users/{USERNAME}")
+profile = request_json(f"{API}/users/{USERNAME}")
 repositories = []
 page = 1
 
 while True:
-    batch = get_json(
+    batch = request_json(
         f"{API}/users/{USERNAME}/repos?type=owner&per_page=100&page={page}"
     )
     if not isinstance(batch, list):
@@ -137,16 +150,17 @@ while True:
         break
     page += 1
 
-# Stars are counted on original public repositories, excluding forked projects.
+# Count stars on original public repositories only, excluding forks.
 project_stars = sum(
-    int(repo.get("stargazers_count", 0))
-    for repo in repositories
-    if not repo.get("fork", False)
+    int(repository.get("stargazers_count", 0))
+    for repository in repositories
+    if not repository.get("fork", False) and not repository.get("private", False)
 )
 
 public_repos = int(profile.get("public_repos", len(repositories)))
 followers = int(profile.get("followers", 0))
-sparkline = get_contribution_sparkline()
+weekly_totals = get_weekly_contributions()
+activity_graph = render_activity_graph(weekly_totals)
 
 metrics_html = f"""{START_MARKER}
 <table width="100%" border="0" cellpadding="0" cellspacing="0">
@@ -168,17 +182,9 @@ metrics_html = f"""{START_MARKER}
 
 <hr>
 
-**Contribution activity** · Weekly contributions over the past year
+**Contribution activity**
 
-<p align="center"><code>{html.escape(sparkline)}</code></p>
-
-<p>
-  <sub>Less activity</sub>
-  <span> · </span>
-  <sub>Each bar represents one week</sub>
-  <span> · </span>
-  <sub>More activity</sub>
-</p>
+{activity_graph}
 {END_MARKER}"""
 
 readme = README_PATH.read_text(encoding="utf-8")
@@ -187,12 +193,10 @@ if START_MARKER not in readme or END_MARKER not in readme:
 
 before, remainder = readme.split(START_MARKER, 1)
 _, after = remainder.split(END_MARKER, 1)
-updated_readme = before + metrics_html + after
-
-README_PATH.write_text(updated_readme, encoding="utf-8")
+README_PATH.write_text(before + metrics_html + after, encoding="utf-8")
 
 print(f"Repositories: {public_repos}")
 print(f"Stars on original public repositories: {project_stars}")
 print(f"Followers: {followers}")
-print(f"Weekly contribution graph: {sparkline}")
-print("Updated README.md")
+print(f"Contribution weeks rendered: {len(weekly_totals)}")
+print("Updated README.md with inline, non-clickable HTML graph.")
