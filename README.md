@@ -125,6 +125,20 @@ LangChain · Claude Code · OpenAI Codex · Hugging Face
     </td>
   </tr>
 </table>
+
+<hr>
+
+**Contribution activity** · Weekly contributions over the past year
+
+<p align="center"><code>▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▂▂▂▂▁▂▂▁▁▁▂▂▂▁▁▁▁▁▁▁▁▂▃▁▁▂█▃▄▅▂▂▁▁▂▆</code></p>
+
+<p>
+  <sub>Less activity</sub>
+  <span> · </span>
+  <sub>Each bar represents one week</sub>
+  <span> · </span>
+  <sub>More activity</sub>
+</p>
 <!-- github-metrics:end -->
 
 ---
