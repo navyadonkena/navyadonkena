@@ -30,7 +30,7 @@ jobs:
 
       - name: Commit updated metrics
         run: |
-          if git diff --quiet -- README.md assets/github-metrics.svg; then
+          if [ -z "$(git status --porcelain -- README.md assets/github-metrics.svg)" ]; then
             echo "Profile metrics have no changes."
             exit 0
           fi
