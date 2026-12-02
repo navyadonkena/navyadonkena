@@ -112,15 +112,15 @@ LangChain · Claude Code · OpenAI Codex · Hugging Face
 <table width="100%" border="0" cellpadding="0" cellspacing="0">
   <tr>
     <td align="left" valign="top" width="33%">
-      <h1>—</h1>
-      <p>Public repositories</p>
+      <h1>12</h1>
+      <p>Repositories</p>
     </td>
     <td align="left" valign="top" width="33%">
-      <h1>—</h1>
+      <h1>0</h1>
       <p>Stars</p>
     </td>
     <td align="left" valign="top" width="33%">
-      <h1>—</h1>
+      <h1>0</h1>
       <p>Followers</p>
     </td>
   </tr>
