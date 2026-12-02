@@ -88,7 +88,7 @@ for d, count in days:
 
 total = int(total)
 # GitHub's calendar returns complete weeks. Keep a consistent 53-column grid.
-weeks = calendar["weeks"][-53:]
+weeks = weeks[-53:]
 cell = 12
 gap = 4
 grid_x = 38
