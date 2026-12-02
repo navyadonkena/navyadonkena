@@ -64,7 +64,7 @@ metrics_html = f"""{START_MARKER}
   <tr>
     <td align="left" valign="top" width="33%">
       <h1>{public_repos}</h1>
-      <p>Public repositories</p>
+      <p>Repositories</p>
     </td>
     <td align="left" valign="top" width="33%">
       <h1>{project_stars}</h1>
