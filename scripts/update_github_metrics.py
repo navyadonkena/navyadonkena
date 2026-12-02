@@ -124,14 +124,13 @@ def render_activity_graph(weekly_totals: list[int]) -> str:
         )
 
     return (
-        '<p><sub>Less activity</sub>'
-        '　　　　　　　　　　　　　　　　　　　　　　　　　'
-        '<sub>More activity</sub></p>\n'
-        '<table border="0" cellpadding="0" cellspacing="4" '
-        'align="center"><tr>'
+        '<table width="100%" border="0" cellpadding="0" cellspacing="0"><tr>'
+        '<td align="left"><sub>Less activity</sub></td>'
+        '<td align="right"><sub>More activity</sub></td>'
+        '</tr></table>\\n'
+        '<table border="0" cellpadding="0" cellspacing="4" align="center"><tr>'
         + "".join(cells)
-        + '</tr></table>\n'
-        '<p align="center"><sub>Each square represents one week over the past year.</sub></p>'
+        + '</tr></table>'
     )
 
 

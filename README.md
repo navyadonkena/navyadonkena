@@ -106,7 +106,7 @@ LangChain · Claude Code · OpenAI Codex · Hugging Face
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white)](https://www.anthropic.com/claude-code)
 [![Codex](https://img.shields.io/badge/Codex-000000?style=flat-square&logo=openai&logoColor=white)](https://openai.com/codex/)
 
-### GitHub at a glance 📊
+### GitHub activity 📊
 
 <!-- github-metrics:start -->
 <table width="100%" border="0" cellpadding="0" cellspacing="0">
