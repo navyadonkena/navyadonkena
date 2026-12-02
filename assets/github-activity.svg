@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="250" viewBox="0 0 980 250" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub activity dashboard</title>
+  <desc id="desc">The contribution dashboard will appear after the GitHub Actions workflow runs.</desc>
+  <rect x="1" y="1" width="978" height="248" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#57606a" text-anchor="middle">
+    <text x="490" y="105" font-size="20" font-weight="700">GitHub activity dashboard</text>
+    <text x="490" y="138" font-size="14">Add the GH_STATS_TOKEN repository secret, then run the workflow.</text>
+  </g>
+</svg>
