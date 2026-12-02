@@ -19,7 +19,7 @@
 
 <div align="center">
   <img
-    src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/company-logos-v2.gif?v=6"
+    src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/company-logos-v2.gif?v=7"
     width="100%"
     alt="Companies and brands I've worked with"
   />
