@@ -24,6 +24,8 @@ jobs:
           python-version: "3.12"
 
       - name: Refresh profile metrics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update_github_metrics.py
 
       - name: Commit updated metrics
