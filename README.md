@@ -108,30 +108,12 @@ LangChain · Claude Code · OpenAI Codex · Hugging Face
 
 ### GitHub activity 📊
 
+### GitHub activity 📊
+
 <!-- github-metrics:start -->
-<table width="100%" border="0" cellpadding="0" cellspacing="0">
-  <tr>
-    <td align="left" valign="top" width="33%">
-      <h1>12</h1>
-      <p>Repositories</p>
-    </td>
-    <td align="left" valign="top" width="33%">
-      <h1>0</h1>
-      <p>Stars</p>
-    </td>
-    <td align="left" valign="top" width="33%">
-      <h1>0</h1>
-      <p>Followers</p>
-    </td>
-  </tr>
-</table>
-
-<hr>
-
-**Contribution activity**
-
-<table width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td align="left"><sub>Less activity</sub></td><td align="right"><sub>More activity</sub></td></tr></table>
-<table border="0" cellpadding="0" cellspacing="4" align="center"><tr><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="1 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="10 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="12 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="1 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="1 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="6 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="2 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="6 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="10 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="7 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="2 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="4 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#c4b5fd" title="27 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="4 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#7c3aed" title="78 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#c4b5fd" title="18 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#a78bfa" title="34 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#a78bfa" title="47 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="6 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="5 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ebedf0" title="0 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#ddd6fe" title="8 contributions in this week">&nbsp;</td><td width="13" height="13" bgcolor="#7c3aed" title="57 contributions in this week">&nbsp;</td></tr></table>
+<div align="center">
+  <img src="assets/github-metrics.svg" alt="GitHub activity dashboard showing repositories, stars, followers, and 52 weeks of contribution activity" width="100%">
+</div>
 <!-- github-metrics:end -->
 
 ---
