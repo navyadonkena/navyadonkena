@@ -128,57 +128,43 @@ Ahrefs · Google Search Console · GA4 · Peec AI · Claude Code · ChatGPT
 
   <h2>
     A few things<br>
-    <strong>I believe.</strong>
+    I believe.
   </h2>
 
 </div>
 
-<table width="100%" border="0">
-  <tr>
-    <td width="10%" valign="middle">
-      <span style="color:#b8b8b8; font-size:22px;">01</span>
-    </td>
-    <td valign="middle">
-      Good editorial judgment can't be automated away.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2"><hr></td>
-  </tr>
-  <tr>
-    <td width="10%" valign="middle">
-      <span style="color:#b8b8b8; font-size:22px;">02</span>
-    </td>
-    <td valign="middle">
-      Marketing problems are often interesting engineering problems in disguise.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2"><hr></td>
-  </tr>
-  <tr>
-    <td width="10%" valign="middle">
-      <span style="color:#b8b8b8; font-size:22px;">03</span>
-    </td>
-    <td valign="middle">
-      The best tools come from understanding the problem first.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2"><hr></td>
-  </tr>
-  <tr>
-    <td width="10%" valign="middle">
-      <span style="color:#b8b8b8; font-size:22px;">04</span>
-    </td>
-    <td valign="middle">
-      Learning in public means documenting the failures, not just the finished projects.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2"><hr></td>
-  </tr>
-</table>
+<p>
+  <span>01</span>
+  &nbsp;&nbsp;
+  Good editorial judgment can't be automated away.
+</p>
+
+<hr>
+
+<p>
+  <span>02</span>
+  &nbsp;&nbsp;
+  Marketing problems are often interesting engineering problems in disguise.
+</p>
+
+<hr>
+
+<p>
+  <span>03</span>
+  &nbsp;&nbsp;
+  The best tools come from understanding the problem first.
+</p>
+
+<hr>
+
+<p>
+  <span>04</span>
+  &nbsp;&nbsp;
+  Learning in public means documenting the failures, not just the finished projects.
+</p>
+
+<hr>
+  
 
 ### Currently building. Always learning.
 
