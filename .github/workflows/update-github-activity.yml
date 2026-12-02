@@ -1,5 +1,4 @@
-
-name: Update GitHub activity dashboard
+name: Update GitHub profile metrics
 
 on:
   schedule:
@@ -10,9 +9,8 @@ permissions:
   contents: write
 
 jobs:
-  update-dashboard:
+  update-metrics:
     runs-on: ubuntu-latest
-
     steps:
       - name: Check out profile repository
         uses: actions/checkout@v7
@@ -22,21 +20,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate contribution dashboard
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/update_github_stats.py
+      - name: Refresh profile metrics
+        run: python scripts/update_github_metrics.py
 
-      - name: Commit updated dashboard
+      - name: Commit updated metrics
         run: |
-          if git diff --quiet -- assets/github-activity.svg; then
-            echo "Dashboard has no changes."
+          if git diff --quiet -- README.md; then
+            echo "Profile metrics have no changes."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add assets/github-activity.svg
-          git commit -m "Update GitHub activity dashboard"
+          git add README.md
+          git commit -m "Update GitHub profile metrics"
           git push

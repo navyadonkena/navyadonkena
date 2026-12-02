@@ -106,11 +106,26 @@ LangChain · Claude Code · OpenAI Codex · Hugging Face
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white)](https://www.anthropic.com/claude-code)
 [![Codex](https://img.shields.io/badge/Codex-000000?style=flat-square&logo=openai&logoColor=white)](https://openai.com/codex/)
 
-### GitHub activity 📊
+### GitHub at a glance 📊
 
-<div align="center">
-  <img src="assets/github-activity.svg" alt="GitHub contributions, current streak, longest streak, and contribution heatmap" width="100%">
-</div>
+<!-- github-metrics:start -->
+<table width="100%" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td align="left" valign="top" width="33%">
+      <h1>—</h1>
+      <p>Public repositories</p>
+    </td>
+    <td align="left" valign="top" width="33%">
+      <h1>—</h1>
+      <p>Stars</p>
+    </td>
+    <td align="left" valign="top" width="33%">
+      <h1>—</h1>
+      <p>Followers</p>
+    </td>
+  </tr>
+</table>
+<!-- github-metrics:end -->
 
 ---
 
