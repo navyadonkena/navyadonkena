@@ -9,7 +9,7 @@
 
 
 [![Website](https://img.shields.io/badge/Website-navyadonkena.com-18181b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.navyadonkena.com/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)]([YOUR_LINKEDIN_URL](https://www.linkedin.com/in/navya-donkena/))
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)]([(https://www.linkedin.com/in/navya-donkena/)])
 
 <br>
 
@@ -126,17 +126,59 @@ Ahrefs · Google Search Console · GA4 · Peec AI · Claude Code · ChatGPT
 
 <div align="center">
 
-**A few things I believe**
+  <h2>
+    A few things<br>
+    <strong>I believe.</strong>
+  </h2>
 
-Good editorial judgment can't be automated away.
+</div>
 
-Marketing problems are often interesting engineering problems in disguise.
-
-The best tools come from understanding the problem first.
-
-Learning in public means documenting the failures, not just the finished projects.
-
-<br>
+<table width="100%" border="0">
+  <tr>
+    <td width="10%" valign="middle">
+      <span style="color:#b8b8b8; font-size:22px;">01</span>
+    </td>
+    <td valign="middle">
+      Good editorial judgment can't be automated away.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><hr></td>
+  </tr>
+  <tr>
+    <td width="10%" valign="middle">
+      <span style="color:#b8b8b8; font-size:22px;">02</span>
+    </td>
+    <td valign="middle">
+      Marketing problems are often interesting engineering problems in disguise.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><hr></td>
+  </tr>
+  <tr>
+    <td width="10%" valign="middle">
+      <span style="color:#b8b8b8; font-size:22px;">03</span>
+    </td>
+    <td valign="middle">
+      The best tools come from understanding the problem first.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><hr></td>
+  </tr>
+  <tr>
+    <td width="10%" valign="middle">
+      <span style="color:#b8b8b8; font-size:22px;">04</span>
+    </td>
+    <td valign="middle">
+      Learning in public means documenting the failures, not just the finished projects.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><hr></td>
+  </tr>
+</table>
 
 ### Currently building. Always learning.
 
