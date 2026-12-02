@@ -36,7 +36,9 @@
 | [CRO Analyzer](https://github.com/navyadonkena/croanalyzer) | An experiment in making conversion analysis more systematic. |
 
 
+
 <h2 align="center">My journey so far 🚀</h2>
+
 <p align="center">
   From content marketing to building AI-powered tools.
   <br>
@@ -44,56 +46,54 @@
 </p>
 
 <table width="100%" border="0">
-<tr>
-<td align="center" width="20%">
-  <h1>🟣</h1>
-  <b>2026</b>
-</td>
-<td align="center" width="20%">
-  <h1>🟠</h1>
-  <b>2026</b>
-</td>
-<td align="center" width="20%">
-  <h1>🟢</h1>
-  <b>2026</b>
-</td>
-<td align="center" width="20%">
-  <h1>🔵</h1>
-  <b>2026</b>
-</td>
-<td align="center" width="20%">
-  <h1>✨</h1>
-  <b>Next</b>
-</td>
-</tr>
-<tr>
-<td align="center" valign="top">
-  <b>Product thinking</b>
-  <br><br>
-  PG in Product Management at Kellogg.
-</td>
-<td align="center" valign="top">
-  <b>AI writing research</b>
-  <br><br>
-  Started documenting AI writing patterns. Built Anti-Slop.
-</td>
-<td align="center" valign="top">
-  <b>Content systems</b>
-  <br><br>
-  Built AI-assisted content evaluation workflows.
-</td>
-<td align="center" valign="top">
-  <b>Building with AI</b>
-  <br><br>
-  Started experimenting with Claude Code and building projects.
-</td>
-<td align="center" valign="top">
-  <b>What's next?</b>
-  <br><br>
-  More ideas to explore. More things to build. More lessons to share.
-</td>
-</tr>
+  <tr>
+    <td align="center" width="20%">●</td>
+    <td align="center" width="20%">●</td>
+    <td align="center" width="20%">●</td>
+    <td align="center" width="20%">●</td>
+    <td align="center" width="20%">●</td>
+  </tr>
+  <tr>
+    <td align="center"><b>Apr 2022 – Dec 2024</b></td>
+    <td align="center"><b>Jan – Jun 2025</b></td>
+    <td align="center"><b>Jun 2025</b></td>
+    <td align="center"><b>Jun 2026</b></td>
+    <td align="center"><b>Oct 2026</b></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <b>Powerrouter</b>
+      <br><br>
+      Joined as Content Writer in 2022.
+      <br><br>
+      Promoted to Content Marketer in 2023, then Product Marketing Manager in 2024.
+    </td>
+    <td align="center" valign="top">
+      <b>A career break</b>
+      <br><br>
+      Took time off between roles.
+    </td>
+    <td align="center" valign="top">
+      <b>Senior Content Executive</b>
+      <br><br>
+      Returned to full-time work in content.
+    </td>
+    <td align="center" valign="top">
+      <b>Product Management</b>
+      <br><br>
+      Completed PG in Product Management at Kellogg School of Management.
+    </td>
+    <td align="center" valign="top">
+      <b>TripleDart</b>
+      <br><br>
+      Joined full-time as an AI Content Engineer.
+    </td>
+  </tr>
 </table>
+
+<p align="center">
+  <i>Building, breaking, learning, and documenting along the way.</i>
+</p>
 
 <p align="center">
   <i>Building, breaking, learning, and documenting along the way.</i>
