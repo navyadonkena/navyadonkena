@@ -132,7 +132,7 @@ for wi, week in enumerate(weeks):
         d = date.fromisoformat(item["date"])
         if d < start or d > today:
             continue
-        weekday = d.weekday()  # Monday=0
+        weekday = (d.weekday() + 1) % 7  # GitHub heatmaps start on Sunday
         x = grid_x + wi * (cell + gap)
         y = grid_y + weekday * (cell + 3)
         count = int(item["contributionCount"])
