@@ -30,13 +30,13 @@ jobs:
 
       - name: Commit updated metrics
         run: |
-          if git diff --quiet -- README.md; then
+          if git diff --quiet -- README.md assets/github-metrics.svg; then
             echo "Profile metrics have no changes."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "Update GitHub profile metrics"
+          git add README.md assets/github-metrics.svg
+          git commit -m "Update GitHub profile dashboard"
           git push
