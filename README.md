@@ -95,11 +95,6 @@
 </table>
 
 <p align="center">
-  <i>Building, breaking, learning, and documenting along the way.</i>
-</p>
-
-<p align="center">
-  <i>Building, breaking, learning, and documenting along the way.</i>
 </p>
 
 **AI Tools**
