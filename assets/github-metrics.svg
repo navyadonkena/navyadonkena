@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="260" viewBox="0 0 1080 260" role="img" aria-labelledby="title desc">
+<title id="title">GitHub activity dashboard for Navya</title>
+<desc id="desc">Public repositories, stars, followers, and weekly GitHub contribution activity over the past year.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+<text x="200" y="76" text-anchor="middle" font-size="38" font-weight="600" fill="#24292f">12</text>
+<text x="200" y="108" text-anchor="middle" font-size="17" fill="#57606a">Repositories</text>
+<text x="540" y="76" text-anchor="middle" font-size="38" font-weight="600" fill="#24292f">0</text>
+<text x="540" y="108" text-anchor="middle" font-size="17" fill="#57606a">Stars</text>
+<text x="880" y="76" text-anchor="middle" font-size="38" font-weight="600" fill="#24292f">0</text>
+<text x="880" y="108" text-anchor="middle" font-size="17" fill="#57606a">Followers</text>
+<line x1="370" y1="28" x2="370" y2="124" stroke="#e5e7eb"/>
+<line x1="710" y1="28" x2="710" y2="124" stroke="#e5e7eb"/>
+<line x1="24" y1="145" x2="1056" y2="145" stroke="#e5e7eb"/>
+<text x="24" y="181" font-size="18" font-weight="600" fill="#24292f">Contribution activity</text>
+<text x="1056" y="181" text-anchor="end" font-size="13" fill="#57606a">Past 52 weeks</text>
+<text x="24" y="204" font-size="12" fill="#57606a">Less activity</text>
+<text x="1056" y="204" text-anchor="end" font-size="12" fill="#57606a">More activity</text>
+<rect x="24.00" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 1</title></rect>
+<rect x="43.96" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 2</title></rect>
+<rect x="63.92" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 3</title></rect>
+<rect x="83.88" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 4</title></rect>
+<rect x="103.85" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 5</title></rect>
+<rect x="123.81" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 6</title></rect>
+<rect x="143.77" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 7</title></rect>
+<rect x="163.73" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 8</title></rect>
+<rect x="183.69" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 9</title></rect>
+<rect x="203.65" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 10</title></rect>
+<rect x="223.62" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 11</title></rect>
+<rect x="243.58" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 12</title></rect>
+<rect x="263.54" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 13</title></rect>
+<rect x="283.50" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 14</title></rect>
+<rect x="303.46" y="218" width="13.96" height="17" rx="4" fill="#ddd6fe"><title>1 contributions in week 15</title></rect>
+<rect x="323.42" y="218" width="13.96" height="17" rx="4" fill="#a78bfa"><title>10 contributions in week 16</title></rect>
+<rect x="343.38" y="218" width="13.96" height="17" rx="4" fill="#a78bfa"><title>12 contributions in week 17</title></rect>
+<rect x="363.35" y="218" width="13.96" height="17" rx="4" fill="#ddd6fe"><title>1 contributions in week 18</title></rect>
+<rect x="383.31" y="218" width="13.96" height="17" rx="4" fill="#ddd6fe"><title>1 contributions in week 19</title></rect>
+<rect x="403.27" y="218" width="13.96" height="17" rx="4" fill="#c4b5fd"><title>6 contributions in week 20</title></rect>
+<rect x="423.23" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 21</title></rect>
+<rect x="443.19" y="218" width="13.96" height="17" rx="4" fill="#c4b5fd"><title>2 contributions in week 22</title></rect>
+<rect x="463.15" y="218" width="13.96" height="17" rx="4" fill="#c4b5fd"><title>6 contributions in week 23</title></rect>
+<rect x="483.12" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 24</title></rect>
+<rect x="503.08" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 25</title></rect>
+<rect x="523.04" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 26</title></rect>
+<rect x="543.00" y="218" width="13.96" height="17" rx="4" fill="#a78bfa"><title>10 contributions in week 27</title></rect>
+<rect x="562.96" y="218" width="13.96" height="17" rx="4" fill="#c4b5fd"><title>7 contributions in week 28</title></rect>
+<rect x="582.92" y="218" width="13.96" height="17" rx="4" fill="#c4b5fd"><title>2 contributions in week 29</title></rect>
+<rect x="602.88" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 30</title></rect>
+<rect x="622.85" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 31</title></rect>
+<rect x="642.81" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 32</title></rect>
+<rect x="662.77" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 33</title></rect>
+<rect x="682.73" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 34</title></rect>
+<rect x="702.69" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 35</title></rect>
+<rect x="722.65" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 36</title></rect>
+<rect x="742.62" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 37</title></rect>
+<rect x="762.58" y="218" width="13.96" height="17" rx="4" fill="#c4b5fd"><title>4 contributions in week 38</title></rect>
+<rect x="782.54" y="218" width="13.96" height="17" rx="4" fill="#7c3aed"><title>27 contributions in week 39</title></rect>
+<rect x="802.50" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 40</title></rect>
+<rect x="822.46" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 41</title></rect>
+<rect x="842.42" y="218" width="13.96" height="17" rx="4" fill="#c4b5fd"><title>4 contributions in week 42</title></rect>
+<rect x="862.38" y="218" width="13.96" height="17" rx="4" fill="#7c3aed"><title>78 contributions in week 43</title></rect>
+<rect x="882.35" y="218" width="13.96" height="17" rx="4" fill="#a78bfa"><title>18 contributions in week 44</title></rect>
+<rect x="902.31" y="218" width="13.96" height="17" rx="4" fill="#7c3aed"><title>34 contributions in week 45</title></rect>
+<rect x="922.27" y="218" width="13.96" height="17" rx="4" fill="#7c3aed"><title>47 contributions in week 46</title></rect>
+<rect x="942.23" y="218" width="13.96" height="17" rx="4" fill="#c4b5fd"><title>6 contributions in week 47</title></rect>
+<rect x="962.19" y="218" width="13.96" height="17" rx="4" fill="#c4b5fd"><title>5 contributions in week 48</title></rect>
+<rect x="982.15" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 49</title></rect>
+<rect x="1002.12" y="218" width="13.96" height="17" rx="4" fill="#ebedf0"><title>0 contributions in week 50</title></rect>
+<rect x="1022.08" y="218" width="13.96" height="17" rx="4" fill="#a78bfa"><title>8 contributions in week 51</title></rect>
+<rect x="1042.04" y="218" width="13.96" height="17" rx="4" fill="#7c3aed"><title>62 contributions in week 52</title></rect>
+</g></svg>
