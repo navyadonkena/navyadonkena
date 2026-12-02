@@ -108,8 +108,6 @@ LangChain · Claude Code · OpenAI Codex · Hugging Face
 
 ### GitHub activity 📊
 
-### GitHub activity 📊
-
 <!-- github-metrics:start -->
 <div align="center">
   <img src="assets/github-metrics.svg" alt="GitHub activity dashboard showing repositories, stars, followers, and 52 weeks of contribution activity" width="100%">
