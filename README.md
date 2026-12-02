@@ -100,11 +100,23 @@
 </p>
 
 
-### My toolkit ⚙️
-
 **AI & Development**
 
-[![My Skills](https://skillicons.dev/icons?i=python,js,ts,nextjs,postgres,git,github,md)](https://skillicons.dev)
+<a href="https://www.langchain.com/">
+  <img src="https://cdn.simpleicons.org/langchain/1C3C3C" width="48" height="48" alt="LangChain">
+</a>
+&nbsp;
+<a href="https://www.anthropic.com/claude-code">
+  <img src="https://cdn.simpleicons.org/claude/D97757" width="48" height="48" alt="Claude Code">
+</a>
+&nbsp;
+<a href="https://openai.com/codex/">
+  <img src="https://cdn.simpleicons.org/openai/000000" width="48" height="48" alt="Codex">
+</a>
+&nbsp;
+<a href="https://huggingface.co/">
+  <img src="https://cdn.simpleicons.org/huggingface/FFD21E" width="48" height="48" alt="Hugging Face">
+</a>
 
 **Search & Marketing**
 
