@@ -126,7 +126,7 @@ parts.append('<line x1="38" y1="94" x2="942" y2="94" stroke="#e5e7eb"/>')
 # Month labels above the heatmap.
 seen_months = set()
 for wi, week in enumerate(weeks):
-    valid = [date.fromisoformat(d["date"]) for d in week["contributionDays"]]
+    valid = [date.fromisoformat(d["date"]) for d in week["contributionDays"] if d is not None]
     if not valid:
         continue
     first = min(valid)
@@ -138,6 +138,8 @@ for wi, week in enumerate(weeks):
 
 for wi, week in enumerate(weeks):
     for item in week["contributionDays"]:
+        if item is None:
+            continue
         d = date.fromisoformat(item["date"])
         if d < start or d > today:
             continue
