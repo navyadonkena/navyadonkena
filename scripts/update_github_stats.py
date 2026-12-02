@@ -9,53 +9,62 @@ import os
 import html
 
 USERNAME = "navyadonkena"
-TOKEN = os.environ.get("GH_STATS_TOKEN")
-if not TOKEN:
-    raise SystemExit("Missing GH_STATS_TOKEN secret. Add a read-only GitHub token as a repository Actions secret.")
-
 today = datetime.now(timezone.utc).date()
 start = today - timedelta(days=364)
-query = """
-query {
-  viewer {
-    contributionsCollection(from: "%sT00:00:00Z", to: "%sT23:59:59Z") {
-      contributionCalendar {
-        totalContributions
-        weeks {
-          contributionDays {
-            date
-            contributionCount
-          }
-        }
-      }
-    }
-  }
-}
-""" % (start.isoformat(), today.isoformat())
 
+# GitHub exposes the contribution calendar for public profiles without authentication.
+url = (
+    f"https://github.com/users/{USERNAME}/contributions"
+    f"?from={start.isoformat()}&to={today.isoformat()}"
+)
 request = Request(
-    "https://api.github.com/graphql",
-    data=json.dumps({"query": query}).encode("utf-8"),
+    url,
     headers={
-        "Authorization": f"Bearer {TOKEN}",
-        "Content-Type": "application/json",
-        "User-Agent": "navyadonkena-profile-stats",
+        "User-Agent": "Mozilla/5.0 (compatible; profile-readme-stats/1.0)",
+        "Accept": "text/html",
     },
 )
 with urlopen(request, timeout=30) as response:
-    payload = json.load(response)
+    page = response.read().decode("utf-8")
 
-if payload.get("errors"):
-    raise SystemExit("GitHub GraphQL error: " + json.dumps(payload["errors"]))
-
-calendar = payload["data"]["viewer"]["contributionsCollection"]["contributionCalendar"]
+# Each calendar cell includes data-date and data-count attributes.
+import re
 days = []
-for week in calendar["weeks"]:
-    for item in week["contributionDays"]:
-        d = date.fromisoformat(item["date"])
-        if start <= d <= today:
-            days.append((d, int(item["contributionCount"])))
+for match in re.finditer(
+    r'<td[^>]*class="[^"]*ContributionCalendar-day[^"]*"[^>]*data-date="(\\d{4}-\\d{2}-\\d{2})"[^>]*data-count="(\\d+)"',
+    page,
+):
+    d = date.fromisoformat(match.group(1))
+    if start <= d <= today:
+        days.append((d, int(match.group(2))))
+
+if not days:
+    raise SystemExit("Could not read the public contribution calendar. GitHub may have changed its page markup.")
+
 days.sort(key=lambda x: x[0])
+counts_by_date = dict(days)
+total = sum(count for _, count in days)
+# Fill missing dates with zero contributions to keep streak calculations correct.
+all_days = []
+cursor_date = start
+while cursor_date <= today:
+    all_days.append((cursor_date, counts_by_date.get(cursor_date, 0)))
+    cursor_date += timedelta(days=1)
+
+# Reconstruct calendar weeks for the heatmap.
+weeks = []
+week = []
+for d, count in all_days:
+    if not week:
+        week = [None] * ((d.weekday() + 1) % 7)
+    week.append({"date": d.isoformat(), "contributionCount": count})
+    if d.weekday() == 5:
+        weeks.append({"contributionDays": week})
+        week = []
+if week:
+    week.extend([None] * (7 - len(week)))
+    weeks.append({"contributionDays": week})
+weeks = weeks[-53:]
 
 # Streaks count consecutive calendar days with at least one contribution.
 counts = {d: count for d, count in days}
@@ -77,7 +86,7 @@ for d, count in days:
         running = 0
         previous = None
 
-total = int(calendar["totalContributions"])
+total = int(total)
 # GitHub's calendar returns complete weeks. Keep a consistent 53-column grid.
 weeks = calendar["weeks"][-53:]
 cell = 12
