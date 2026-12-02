@@ -30,13 +30,13 @@ with urlopen(request, timeout=30) as response:
 # Each calendar cell includes data-date and data-count attributes.
 import re
 days = []
-for match in re.finditer(
-    r'<td[^>]*class="[^"]*ContributionCalendar-day[^"]*"[^>]*data-date="(\\d{4}-\\d{2}-\\d{2})"[^>]*data-count="(\\d+)"',
-    page,
-):
-    d = date.fromisoformat(match.group(1))
-    if start <= d <= today:
-        days.append((d, int(match.group(2))))
+for cell_match in re.finditer(r'<td\\b[^>]*data-date="(\\d{4}-\\d{2}-\\d{2})"[^>]*>(.*?)</td>', page, re.DOTALL):
+    d = date.fromisoformat(cell_match.group(1))
+    if not (start <= d <= today):
+        continue
+    count_match = re.search(r'(\\d+) contributions? on', cell_match.group(2))
+    if count_match:
+        days.append((d, int(count_match.group(1))))
 
 if not days:
     raise SystemExit("Could not read the public contribution calendar. GitHub may have changed its page markup.")
