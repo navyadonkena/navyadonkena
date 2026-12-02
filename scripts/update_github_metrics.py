@@ -1,34 +1,31 @@
 #!/usr/bin/env python3
-"""Refresh GitHub profile metrics and a compact one-line contribution graph in README.md."""
+"""Generate an unlinked, self-hosted SVG dashboard for the GitHub profile README."""
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import html
 import json
+import math
 import os
 
 USERNAME = "navyadonkena"
 API = "https://api.github.com"
-README_PATH = Path("README.md")
-START_MARKER = "<!-- github-metrics:start -->"
-END_MARKER = "<!-- github-metrics:end -->"
-GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
+TOKEN = os.environ.get("GITHUB_TOKEN")
+OUTPUT = Path("assets/github-metrics.svg")
 
 
-def request_json(url: str, payload: dict | None = None):
-    """Call GitHub's REST or GraphQL API using the workflow's short-lived token."""
+def github_json(url: str, payload: dict | None = None):
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "navyadonkena-profile-metrics",
+        "User-Agent": "navyadonkena-profile-dashboard",
         "X-GitHub-Api-Version": "2022-11-28",
     }
-    data = None
-    if GITHUB_TOKEN:
-        headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
-    if payload is not None:
-        data = json.dumps(payload).encode("utf-8")
+    if TOKEN:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    if data is not None:
         headers["Content-Type"] = "application/json"
 
     request = Request(url, data=data, headers=headers)
@@ -36,15 +33,44 @@ def request_json(url: str, payload: dict | None = None):
         with urlopen(request, timeout=30) as response:
             return json.load(response)
     except HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise SystemExit(f"GitHub API returned HTTP {exc.code}: {body}") from exc
+        detail = exc.read().decode("utf-8", errors="replace")
+        raise SystemExit(f"GitHub API error {exc.code}: {detail}") from exc
     except URLError as exc:
         raise SystemExit(f"Could not reach GitHub API: {exc}") from exc
 
 
+def get_metrics() -> tuple[int, int, int]:
+    profile = github_json(f"{API}/users/{USERNAME}")
+
+    repositories = []
+    page = 1
+    while True:
+        batch = github_json(
+            f"{API}/users/{USERNAME}/repos?type=owner&per_page=100&page={page}"
+        )
+        if not isinstance(batch, list):
+            raise SystemExit("Unexpected response while reading public repositories.")
+        repositories.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
+
+    # Count stars on public repositories owned by this account; exclude forks.
+    stars = sum(
+        int(repo.get("stargazers_count", 0))
+        for repo in repositories
+        if not repo.get("private", False) and not repo.get("fork", False)
+    )
+
+    return (
+        int(profile.get("public_repos", len(repositories))),
+        stars,
+        int(profile.get("followers", 0)),
+    )
+
+
 def get_weekly_contributions() -> list[int]:
-    """Return one contribution total for each of the last 52 weeks."""
-    if not GITHUB_TOKEN:
+    if not TOKEN:
         raise SystemExit("The workflow-provided GITHUB_TOKEN is missing.")
 
     today = datetime.now(timezone.utc).date()
@@ -66,7 +92,7 @@ def get_weekly_contributions() -> list[int]:
     }
     """
 
-    result = request_json(
+    response = github_json(
         "https://api.github.com/graphql",
         {
             "query": query,
@@ -78,10 +104,10 @@ def get_weekly_contributions() -> list[int]:
         },
     )
 
-    if result.get("errors"):
-        raise SystemExit("GitHub GraphQL error: " + json.dumps(result["errors"]))
+    if response.get("errors"):
+        raise SystemExit("GitHub GraphQL error: " + json.dumps(response["errors"]))
 
-    user = result.get("data", {}).get("user")
+    user = response.get("data", {}).get("user")
     if not user:
         raise SystemExit(f"GitHub user {USERNAME!r} was not found.")
 
@@ -92,110 +118,101 @@ def get_weekly_contributions() -> list[int]:
     ][-52:]
 
     if len(totals) < 50:
-        raise SystemExit(
-            f"Expected at least 50 weeks of contribution data; received {len(totals)}."
-        )
+        raise SystemExit(f"Expected at least 50 weeks of data; received {len(totals)}.")
 
     return totals
 
 
-def render_activity_graph(weekly_totals: list[int]) -> str:
-    """Render colored cells directly in README HTML; no image or link is used."""
-    palette = ["#ebedf0", "#ddd6fe", "#c4b5fd", "#a78bfa", "#7c3aed"]
-    peak = max(weekly_totals, default=0)
+def level_color(value: int, peak: int) -> str:
+    colors = ["#ebedf0", "#ddd6fe", "#c4b5fd", "#a78bfa", "#7c3aed"]
+    if value <= 0 or peak <= 0:
+        return colors[0]
+    # Logarithmic scaling keeps moderate weeks visible despite peak weeks.
+    level = max(1, min(4, math.ceil(math.log1p(value) / math.log1p(peak) * 4)))
+    return colors[level]
 
-    cells = []
-    for value in weekly_totals:
-        if value == 0 or peak == 0:
-            color = palette[0]
-        elif value <= peak * 0.20:
-            color = palette[1]
-        elif value <= peak * 0.40:
-            color = palette[2]
-        elif value <= peak * 0.70:
-            color = palette[3]
-        else:
-            color = palette[4]
 
-        label = f"{value} contributions in this week"
-        cells.append(
-            f'<td width="13" height="13" bgcolor="{color}" '
-            f'title="{html.escape(label)}">&nbsp;</td>'
+def build_svg(metrics: tuple[int, int, int], weekly: list[int]) -> str:
+    repo_count, stars, followers = metrics
+    width, height = 1080, 260
+    left, right = 24, 1056
+    graph_y = 218
+    graph_width = right - left
+    gap = 6
+    cell_width = (graph_width - gap * (len(weekly) - 1)) / len(weekly)
+    peak = max(weekly, default=0)
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        '<title id="title">GitHub activity dashboard for Navya</title>',
+        '<desc id="desc">Public repositories, stars, followers, and weekly GitHub contribution activity over the past year.</desc>',
+        '<rect width="100%" height="100%" fill="#ffffff"/>',
+        '<g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">',
+    ]
+
+    centers = [200, 540, 880]
+    values = [repo_count, stars, followers]
+    labels = ["Repositories", "Stars", "Followers"]
+
+    for x, value, label in zip(centers, values, labels):
+        parts.append(
+            f'<text x="{x}" y="76" text-anchor="middle" font-size="38" '
+            f'font-weight="600" fill="#24292f">{value:,}</text>'
+        )
+        parts.append(
+            f'<text x="{x}" y="108" text-anchor="middle" font-size="17" '
+            f'fill="#57606a">{html.escape(label)}</text>'
         )
 
-    return (
-        '<table width="100%" border="0" cellpadding="0" cellspacing="0"><tr>'
-        '<td align="left"><sub>Less activity</sub></td>'
-        '<td align="right"><sub>More activity</sub></td>'
-        '</tr></table>\n'
-        '<table border="0" cellpadding="0" cellspacing="4" align="center"><tr>'
-        + "".join(cells)
-        + '</tr></table>'
+    # Quiet separators between the three metrics, not card borders.
+    parts.append('<line x1="370" y1="28" x2="370" y2="124" stroke="#e5e7eb"/>')
+    parts.append('<line x1="710" y1="28" x2="710" y2="124" stroke="#e5e7eb"/>')
+    parts.append('<line x1="24" y1="145" x2="1056" y2="145" stroke="#e5e7eb"/>')
+
+    parts.append(
+        '<text x="24" y="181" font-size="18" font-weight="600" fill="#24292f">'
+        'Contribution activity</text>'
+    )
+    parts.append(
+        '<text x="1056" y="181" text-anchor="end" font-size="13" fill="#57606a">'
+        'Past 52 weeks</text>'
     )
 
-
-profile = request_json(f"{API}/users/{USERNAME}")
-repositories = []
-page = 1
-
-while True:
-    batch = request_json(
-        f"{API}/users/{USERNAME}/repos?type=owner&per_page=100&page={page}"
+    parts.append(
+        '<text x="24" y="204" font-size="12" fill="#57606a">Less activity</text>'
     )
-    if not isinstance(batch, list):
-        raise SystemExit("GitHub returned an unexpected repositories response.")
-    repositories.extend(batch)
-    if len(batch) < 100:
-        break
-    page += 1
+    parts.append(
+        '<text x="1056" y="204" text-anchor="end" font-size="12" fill="#57606a">'
+        'More activity</text>'
+    )
 
-# Count stars on original public repositories only, excluding forks.
-project_stars = sum(
-    int(repository.get("stargazers_count", 0))
-    for repository in repositories
-    if not repository.get("fork", False) and not repository.get("private", False)
-)
+    for index, count in enumerate(weekly):
+        x = left + index * (cell_width + gap)
+        color = level_color(count, peak)
+        parts.append(
+            f'<rect x="{x:.2f}" y="{graph_y}" width="{cell_width:.2f}" '
+            f'height="17" rx="4" fill="{color}">'
+            f'<title>{count} contributions in week {index + 1}</title></rect>'
+        )
 
-public_repos = int(profile.get("public_repos", len(repositories)))
-followers = int(profile.get("followers", 0))
-weekly_totals = get_weekly_contributions()
-activity_graph = render_activity_graph(weekly_totals)
+    parts.append('</g></svg>')
+    return "\n".join(parts)
 
-metrics_html = f"""{START_MARKER}
-<table width="100%" border="0" cellpadding="0" cellspacing="0">
-  <tr>
-    <td align="left" valign="top" width="33%">
-      <h1>{public_repos}</h1>
-      <p>Repositories</p>
-    </td>
-    <td align="left" valign="top" width="33%">
-      <h1>{project_stars}</h1>
-      <p>Stars</p>
-    </td>
-    <td align="left" valign="top" width="33%">
-      <h1>{followers}</h1>
-      <p>Followers</p>
-    </td>
-  </tr>
-</table>
 
-<hr>
+def main():
+    metrics = get_metrics()
+    weekly = get_weekly_contributions()
+    svg = build_svg(metrics, weekly)
 
-**Contribution activity**
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(svg, encoding="utf-8")
 
-{activity_graph}
-{END_MARKER}"""
+    print(f"Repositories: {metrics[0]}")
+    print(f"Stars on public original repositories: {metrics[1]}")
+    print(f"Followers: {metrics[2]}")
+    print(f"Contribution weeks rendered: {len(weekly)}")
+    print(f"Generated unlinked dashboard image: {OUTPUT}")
 
-readme = README_PATH.read_text(encoding="utf-8")
-if START_MARKER not in readme or END_MARKER not in readme:
-    raise SystemExit("Could not find the GitHub metrics markers in README.md.")
 
-before, remainder = readme.split(START_MARKER, 1)
-_, after = remainder.split(END_MARKER, 1)
-README_PATH.write_text(before + metrics_html + after, encoding="utf-8")
-
-print(f"Repositories: {public_repos}")
-print(f"Stars on original public repositories: {project_stars}")
-print(f"Followers: {followers}")
-print(f"Contribution weeks rendered: {len(weekly_totals)}")
-print("Updated README.md with inline, non-clickable HTML graph.")
+if __name__ == "__main__":
+    main()
