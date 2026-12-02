@@ -74,17 +74,70 @@ I turn marketing problems into tools, workflows, and experiments.
 | [Seekr](https://github.com/navyadonkena/job-search) | A job search application built with Next.js, TypeScript and PostgreSQL. |
 | [CRO Analyzer](https://github.com/navyadonkena/croanalyzer) | An experiment in making conversion analysis more systematic. |
 
-### The learning log 📍
 
-| When | What happened |
-|:---|:---|
-| 2026 | Pursuing PG in Product Management at Kellogg |
-| 2026 | Started documenting AI writing patterns |
-| 2026 | Built AI-assisted content evaluation workflows |
-| 2026 | Started experimenting with Claude Code |
-| 2026 | Started building and documenting projects in public |
+<h2 align="center">My journey so far 🚀</h2>
+<p align="center">
+  From content marketing to building AI-powered tools.
+  <br>
+  Still learning. Still experimenting. Still building.
+</p>
 
-*This changelog is a work in progress. More experiments coming.*
+<table width="100%" border="0">
+<tr>
+<td align="center" width="20%">
+  <h1>🟣</h1>
+  <b>2026</b>
+</td>
+<td align="center" width="20%">
+  <h1>🟠</h1>
+  <b>2026</b>
+</td>
+<td align="center" width="20%">
+  <h1>🟢</h1>
+  <b>2026</b>
+</td>
+<td align="center" width="20%">
+  <h1>🔵</h1>
+  <b>2026</b>
+</td>
+<td align="center" width="20%">
+  <h1>✨</h1>
+  <b>Next</b>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top">
+  <b>Product thinking</b>
+  <br><br>
+  PG in Product Management at Kellogg.
+</td>
+<td align="center" valign="top">
+  <b>AI writing research</b>
+  <br><br>
+  Started documenting AI writing patterns. Built Anti-Slop.
+</td>
+<td align="center" valign="top">
+  <b>Content systems</b>
+  <br><br>
+  Built AI-assisted content evaluation workflows.
+</td>
+<td align="center" valign="top">
+  <b>Building with AI</b>
+  <br><br>
+  Started experimenting with Claude Code and building projects.
+</td>
+<td align="center" valign="top">
+  <b>What's next?</b>
+  <br><br>
+  More ideas to explore. More things to build. More lessons to share.
+</td>
+</tr>
+</table>
+
+<p align="center">
+  <i>Building, breaking, learning, and documenting along the way.</i>
+</p>
+
 
 ### My toolkit ⚙️
 
