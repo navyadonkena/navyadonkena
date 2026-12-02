@@ -27,15 +27,11 @@
   
 
 <p align="center">
-  <i>Building, breaking, learning, and documenting along the way.</i>
 </p>
 
 <h2 align="center">My journey so far 🚀</h2>
 
 <p align="center">
-  From content marketing to building AI-powered tools.
-  <br>
-  Still learning. Still experimenting. Still building.
 </p>
 
 <table width="100%" border="0">
