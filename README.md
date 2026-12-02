@@ -20,7 +20,7 @@
 <div align="center">
 
 <img
-  src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/company-logos.gif"
+  src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/company-logos.gif"
   width="100%"
   alt="Companies and brands I've worked with"
 />
