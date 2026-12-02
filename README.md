@@ -35,7 +35,95 @@
 | [Seekr](https://github.com/navyadonkena/job-search) | A job search application built with Next.js, TypeScript and PostgreSQL. |
 | [CRO Analyzer](https://github.com/navyadonkena/croanalyzer) | An experiment in making conversion analysis more systematic. |
 
+<h2 align="center">My journey so far 🚀</h2>
 
+<p align="center">
+  From content marketing to building AI-powered tools.
+  <br>
+  Still learning. Still experimenting. Still building.
+</p>
+
+<div align="center">
+<svg width="100%" viewBox="0 0 1000 260" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="timeline" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#E879F9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Timeline line -->
+  <line x1="55" y1="45" x2="945" y2="45"
+        stroke="url(#timeline)" stroke-width="2"/>
+
+  <!-- Timeline markers -->
+  <g fill="#C084FC">
+    <circle cx="90" cy="45" r="8"/>
+    <circle cx="295" cy="45" r="8"/>
+    <circle cx="500" cy="45" r="8"/>
+    <circle cx="705" cy="45" r="8"/>
+    <circle cx="910" cy="45" r="8"/>
+  </g>
+
+  <!-- Dates -->
+  <g fill="currentColor" font-family="Arial" font-size="16"
+     font-weight="bold" text-anchor="middle">
+    <text x="90" y="85">2022–2024</text>
+    <text x="295" y="85">Jan–Jun 2025</text>
+    <text x="500" y="85">Jun 2025</text>
+    <text x="705" y="85">Jun 2026</text>
+    <text x="910" y="85">Oct 2026</text>
+  </g>
+
+  <!-- Milestone titles -->
+  <g fill="currentColor" font-family="Arial" font-size="15"
+     font-weight="bold" text-anchor="middle">
+    <text x="90" y="120">Powerrouter</text>
+    <text x="295" y="120">Career break</text>
+    <text x="500" y="120">Senior Content</text>
+    <text x="705" y="120">Kellogg</text>
+    <text x="910" y="120">TripleDart</text>
+  </g>
+
+  <!-- Descriptions -->
+  <g fill="currentColor" font-family="Arial" font-size="13"
+     text-anchor="middle">
+    <text x="90" y="150">
+      <tspan x="90">Joined as Content Writer.</tspan>
+      <tspan x="90" dy="20">Promoted to Content Marketer</tspan>
+      <tspan x="90" dy="20">in 2023 and Product Marketing</tspan>
+      <tspan x="90" dy="20">Manager in 2024.</tspan>
+    </text>
+
+    <text x="295" y="150">
+      <tspan x="295">Took a break between</tspan>
+      <tspan x="295" dy="20">professional roles.</tspan>
+    </text>
+
+    <text x="500" y="150">
+      <tspan x="500">Joined as Senior</tspan>
+      <tspan x="500" dy="20">Content Executive.</tspan>
+    </text>
+
+    <text x="705" y="150">
+      <tspan x="705">Completed PG in Product</tspan>
+      <tspan x="705" dy="20">Management at Kellogg</tspan>
+      <tspan x="705" dy="20">School of Management.</tspan>
+    </text>
+
+    <text x="910" y="150">
+      <tspan x="910">Joined full-time as</tspan>
+      <tspan x="910" dy="20">AI Content Engineer.</tspan>
+    </text>
+  </g>
+
+</svg>
+</div>
+
+<p align="center">
+  <i>Building, breaking, learning, and documenting along the way.</i>
+</p>
 
 <h2 align="center">My journey so far 🚀</h2>
 
