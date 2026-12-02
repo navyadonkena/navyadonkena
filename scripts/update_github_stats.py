@@ -30,11 +30,11 @@ with urlopen(request, timeout=30) as response:
 # Each calendar cell includes data-date and data-count attributes.
 import re
 days = []
-for cell_match in re.finditer(r'<td\\b[^>]*data-date="(\\d{4}-\\d{2}-\\d{2})"[^>]*>(.*?)</td>', page, re.DOTALL):
+for cell_match in re.finditer(r'<td\b[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*>(.*?)</td>', page, re.DOTALL):
     d = date.fromisoformat(cell_match.group(1))
     if not (start <= d <= today):
         continue
-    count_match = re.search(r'(\\d+) contributions? on', cell_match.group(2))
+    count_match = re.search(r'(\d+) contributions? on', cell_match.group(2))
     if count_match:
         days.append((d, int(count_match.group(1))))
 
