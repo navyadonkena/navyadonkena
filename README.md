@@ -5,9 +5,8 @@
 
 ### A marketer building and breaking things like an engineer. Learning and documenting along the way
 
-**7+ years in B2B SaaS · Content × Search × AI x Product**
+**7+ years in B2B SaaS. Content × Search × AI x Product**
 
-I turn marketing problems into tools, workflows, and experiments.
 
 [![Website](https://img.shields.io/badge/Website-navyadonkena.com-18181b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.navyadonkena.com/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)]([YOUR_LINKEDIN_URL](https://www.linkedin.com/in/navya-donkena/))
@@ -19,50 +18,15 @@ I turn marketing problems into tools, workflows, and experiments.
 ---
 
 
-<table width="100%" border="0">
-<tr>
-<td align="center" bgcolor="#101116">
+<div align="center">
 
-<font color="#E4E4E7"><b>Some of the amazing teams I worked with</b></font>
-<br><br>
+<img
+  src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/company-logos.gif"
+  width="100%"
+  alt="Companies and brands I've worked with"
+/>
 
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Payoneer%20logo.png" height="24" alt="Payoneer" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Asymbl.png" height="24" alt="Asymbl" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Cisco.png" height="24" alt="Cisco" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Everstage.png" height="24" alt="Everstage" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/skuad.png" height="24" alt="Skuad" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/TCS.png" height="24" alt="TCS" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/RevvGrowth.jpg" height="24" alt="RevvGrowth" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Proxidize.png" height="24" alt="Proxidize" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/RTS%20Labs%20logo.webp" height="24" alt="RTS Labs" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Locus.png" height="24" alt="Locus" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Cloudfiles.png" height="24" alt="CloudFiles" />
-
-<br><br>
-
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/AccusourceHR%20logo.png" height="24" alt="AccusourceHR" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/HighRev.png" height="24" alt="HighRev" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Limelight%20logo.png" height="24" alt="Limelight" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Mailora.png" height="24" alt="Mailora" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Mailreach.jpg" height="24" alt="Mailreach" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/MassMailer.png" height="24" alt="MassMailer" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Metaviewer%20logo.png" height="24" alt="Metaviewer" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Onenought.one.png" height="24" alt="Onenought.one" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Ovaledge.png" height="24" alt="Ovaledge" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/PowerRouter.png" height="24" alt="PowerRouter" />
-
-<br><br>
-
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/PowerDMARC.png" height="24" alt="PowerDMARC" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Sesat.jpg" height="24" alt="Sesat" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Tripledart.png" height="24" alt="TripleDart" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/Workfall.png" height="24" alt="Workfall" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/cygnet.png" height="24" alt="Cygnet" /> &nbsp;&nbsp;
-<img src="https://raw.githubusercontent.com/navyadonkena/Portfolio/main/Logos/rategain.jpg" height="24" alt="RateGain" />
-
-</td>
-</tr>
-</table>
+</div>
 
 
 ### Things I'm building 🔨
