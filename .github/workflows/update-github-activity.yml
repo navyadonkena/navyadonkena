@@ -1,6 +1,9 @@
 name: Update GitHub profile metrics
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
