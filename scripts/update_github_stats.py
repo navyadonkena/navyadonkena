@@ -12,46 +12,48 @@ USERNAME = "navyadonkena"
 today = datetime.now(timezone.utc).date()
 start = today - timedelta(days=364)
 
-# GitHub exposes the contribution calendar for public profiles without authentication.
-url = (
-    f"https://github.com/users/{USERNAME}/contributions"
-    f"?from={start.isoformat()}&to={today.isoformat()}"
-)
+# GitHub's public Atom feed lists dated contribution activity without authentication.
+url = f"https://github.com/{USERNAME}.atom"
 request = Request(
     url,
     headers={
-        "User-Agent": "Mozilla/5.0 (compatible; profile-readme-stats/1.0)",
-        "Accept": "text/html",
+        "User-Agent": "profile-readme-stats/1.0",
+        "Accept": "application/atom+xml, application/xml, text/xml",
     },
 )
 with urlopen(request, timeout=30) as response:
-    page = response.read().decode("utf-8")
+    feed = response.read().decode("utf-8")
 
-# Each calendar cell includes data-date and data-count attributes.
 import re
-days = []
-for cell_match in re.finditer(r'<td\b[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*>(.*?)</td>', page, re.DOTALL):
-    d = date.fromisoformat(cell_match.group(1))
-    if not (start <= d <= today):
+import xml.etree.ElementTree as ET
+
+namespace = {"atom": "http://www.w3.org/2005/Atom"}
+root = ET.fromstring(feed)
+counts_by_date = {}
+for entry in root.findall("atom:entry", namespace):
+    title = entry.findtext("atom:title", default="", namespaces=namespace)
+    published = entry.findtext("atom:published", default="", namespaces=namespace)
+    if not published:
         continue
-    count_match = re.search(r'(\d+) contributions? on', cell_match.group(2))
-    if count_match:
-        days.append((d, int(count_match.group(1))))
+    activity_date = date.fromisoformat(published[:10])
+    if start <= activity_date <= today:
+        # Atom titles describe individual activity events. Count entries by day.
+        counts_by_date[activity_date] = counts_by_date.get(activity_date, 0) + 1
 
-if not days:
-    raise SystemExit("Could not read the public contribution calendar. GitHub may have changed its page markup.")
+# The Atom feed is paginated/recent-only on some accounts. Use it only if it
+# contains dated activity; days absent from the feed are treated as zero.
+if not counts_by_date:
+    raise SystemExit("GitHub's public Atom feed returned no contribution entries.")
 
-days.sort(key=lambda x: x[0])
-counts_by_date = dict(days)
-total = sum(count for _, count in days)
-# Fill missing dates with zero contributions to keep streak calculations correct.
 all_days = []
 cursor_date = start
 while cursor_date <= today:
     all_days.append((cursor_date, counts_by_date.get(cursor_date, 0)))
     cursor_date += timedelta(days=1)
 
-# Reconstruct calendar weeks for the heatmap.
+total = sum(count for _, count in all_days)
+
+# Reconstruct Sunday-first calendar weeks for the SVG heatmap.
 weeks = []
 week = []
 for d, count in all_days:
@@ -67,7 +69,7 @@ if week:
 weeks = weeks[-53:]
 
 # Streaks count consecutive calendar days with at least one contribution.
-counts = {d: count for d, count in days}
+counts = {d: count for d, count in all_days}
 cursor = today if counts.get(today, 0) else today - timedelta(days=1)
 current_streak = 0
 while counts.get(cursor, 0) > 0:
@@ -77,7 +79,7 @@ while counts.get(cursor, 0) > 0:
 longest_streak = 0
 running = 0
 previous = None
-for d, count in days:
+for d, count in all_days:
     if count > 0:
         running = running + 1 if previous == d - timedelta(days=1) else 1
         longest_streak = max(longest_streak, running)
