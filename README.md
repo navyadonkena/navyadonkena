@@ -9,7 +9,7 @@
 
 
 [![Website](https://img.shields.io/badge/Website-navyadonkena.com-18181b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.navyadonkena.com/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)]([(https://www.linkedin.com/in/navya-donkena/)])
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/navya-donkena/)
 
 <br>
 
@@ -108,7 +108,12 @@
 
 **Search & Marketing**
 
-Ahrefs · Google Search Console · GA4 · Peec AI · Claude Code · ChatGPT
+[![Ahrefs](https://img.shields.io/badge/Ahrefs-FF8C00?style=flat-square&logo=ahrefs&logoColor=white)](https://ahrefs.com/)
+[![Semrush](https://img.shields.io/badge/Semrush-FF642D?style=flat-square&logo=semrush&logoColor=white)](https://www.semrush.com/)
+[![Google Search Console](https://img.shields.io/badge/Search%20Console-458CF5?style=flat-square&logo=googlesearchconsole&logoColor=white)](https://search.google.com/search-console/)
+[![GA4](https://img.shields.io/badge/GA4-E37400?style=flat-square&logo=googleanalytics&logoColor=white)](https://analytics.google.com/)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white)](https://www.anthropic.com/claude-code)
+[![Codex](https://img.shields.io/badge/Codex-000000?style=flat-square&logo=openai&logoColor=white)](https://openai.com/codex/)
 
 ### GitHub activity 📊
 
