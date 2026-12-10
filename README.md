@@ -87,7 +87,7 @@
 |---|---|
 | [Anti-Slop](https://github.com/navyadonkena/Anti-Slop) | An evolving library of AI writing patterns that helps content teams identify and understand AI patterns in their writing. |
 | [LLM Content Scorer](https://github.com/navyadonkena/scorer) | Evaluates content for its readiness to be cited by AI search and answer engines. |
-| [Seekr]| A career CRM that helps job seekers manage opportunities, build relationships, and move towards better roles. |
+| Seekr| A career CRM that helps job seekers manage opportunities, build relationships, and move towards better roles. |
 | [CRO Analyzer](https://github.com/navyadonkena/croanalyzer) | Helps marketers identify conversion friction and uncover opportunities to improve. |
 | **Building in public** | Exploring marketing problems, building solutions, and documenting what works, what fails, and what I learn along the way. |
 
